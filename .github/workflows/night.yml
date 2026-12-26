@@ -1,0 +1,105 @@
+name: Night
+
+# Every test file of the set, each in a process of its own, and one answer for all of them.
+# Nothing is judged by time and no compiled program is kept, so neither the machine nor a
+# cache decides about red or green. No secrets, and the workflow writes nothing anywhere.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  schedule:
+    - cron: "37 1 * * 1-6" # evenings on the American east coast; it may start hours late
+    - cron: "37 1 * * 0" # Saturday evening: the lowest versions
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "Libraries or starts of paths, as: yippy tests/test_light (empty: all)"
+        default: ""
+      versions:
+        description: "Which lock"
+        type: choice
+        options: [lock.txt, lowest.txt]
+      seed:
+        description: "A number for other random numbers (empty: the usual ones)"
+        default: ""
+      marks:
+        description: "What pytest selects; 'slow or not slow' is everything"
+        default: "not slow"
+
+permissions:
+  contents: read
+
+env:
+  FILES: ${{ inputs.files }}
+  LOCK: ${{ github.event.schedule == '37 1 * * 0' && 'lowest.txt' || inputs.versions }}
+  SEED: ${{ inputs.seed }}
+  MARKS: ${{ inputs.marks }}
+
+jobs:
+  deal:
+    name: Deal the files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      shares: ${{ steps.deal.outputs.shares }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: deal
+        run: echo "shares=$(python3 run.py shares)" >> "$GITHUB_OUTPUT"
+
+  test:
+    name: Share ${{ matrix.share }}
+    needs: deal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240 # run.py stops a file that hangs after 90 minutes
+    strategy:
+      fail-fast: false
+      matrix:
+        share: ${{ fromJSON(needs.deal.outputs.shares) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - run: python3 run.py install
+      - run: python3 run.py test "$SHARE"
+        env:
+          SHARE: ${{ matrix.share }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: share-${{ matrix.share }}
+          path: out/
+          retention-days: 90
+          overwrite: true # when a red share is run again
+
+  sum:
+    name: All files
+    needs: [deal, test]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: share-*
+          path: out
+          merge-multiple: true
+      - run: python3 run.py sum | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash # with pipefail, so that a red summary ends the job
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: times
+          path: out/times.new
+          retention-days: 90
+          overwrite: true # when a red share is run again

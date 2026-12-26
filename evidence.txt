@@ -1,0 +1,33 @@
+# The tests against numbers from outside our code, one on each line:
+#     <library>/tests/<file>.py::<test>      or  tests/<file>.py::<test>
+# A name stands for all its cases. Each must run and pass: a missing or a skipped one is red.
+
+# places of the planets and of a telescope at L2, EXOSIMS 3.7.0alpha with JPL's DE432s
+orbix/tests/test_vs_exosims.py::test_planet_ecliptic
+orbix/tests/test_vs_exosims.py::test_halo_ecliptic
+orbix/tests/test_vs_exosims.py::test_halo_period
+orbix/tests/test_vs_exosims.py::test_obliquity_j2000
+
+# exposure times, AYO and EXOSIMS (calibration workbook) and pyEDITH 1.7.2
+jaxedith/tests/validation/test_ayo.py::test_rates_agree_with_the_printed_cells
+jaxedith/tests/validation/test_ayo.py::test_science_time_agrees_with_the_workbook_formula
+jaxedith/tests/validation/test_exosims.py::test_rates_agree_with_the_printed_cells
+jaxedith/tests/validation/test_exosims.py::test_detection_time_from_jaxedith_rates_matches_the_workbook_formula
+jaxedith/tests/validation/test_pyedith.py::test_toy_dump_reproduces_every_printed_rate_and_the_science_time
+jaxedith/tests/validation/test_pyedith.py::test_calibration_stars_agree_on_every_rate_and_the_science_time
+jaxedith/tests/validation/test_pyedith.py::test_exozodi_residual_enters_the_floor_as_pyedith_adds_it
+
+# Rayleigh scattering of five gases, measured (He et al. 2021, Naus and Ubachs 2000), and
+# of dry air (Bodhaine et al. 1999)
+skyscapes/tests/test_rayleigh_measured.py::test_gases_scatter_as_much_as_was_measured
+skyscapes/tests/test_rayleigh_measured.py::test_dry_air_scatters_as_much_as_the_tables_say
+
+# electrons from Vega in F444W, zero point of SVO and throughput of JDox
+tests/test_outside.py::test_the_rate_of_a_star_through_nircam
+
+# light reflected by an Earth, a Lambert sphere by hand
+tests/test_outside.py::test_a_planet_is_as_bright_as_its_phase
+skyscapes/tests/test_physical_model_cached.py::test_project_reflected_lambert_sphere_anchor
+
+# the orbit of alpha Centauri from published places and velocities, Akeson et al. 2021
+photomancy/tests/test_a_published_orbit.py::test_alpha_centauri_has_its_published_orbit_masses_and_distance

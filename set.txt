@@ -1,0 +1,16 @@
+# The set: library, address, commit. A line that starts with "#" is switched off.
+hwoutils https://github.com/CoreySpohn/hwoutils 2f7ca161117b81df176df31c8ddee18cc2b088d5
+orbix https://github.com/CoreySpohn/orbix f2392fffbaed46eb23924110d74927fe4e163c13
+priorities https://github.com/CoreySpohn/priorities 2eb544f6e12555a34526b69c95d0537f10a41829
+sinchole https://github.com/CoreySpohn/sinchole 919d9e3c819b0830a8d8c5d6a6df8798a3e3f4c9
+optixstuff https://github.com/CoreySpohn/optixstuff 592549f77bc87f08de081f892f49178964a3914f
+skyscapes https://github.com/CoreySpohn/skyscapes aa5ec8416e4cad41b577848f09a1cb81d92d31d4
+yippy https://github.com/HabitableWorldsObservatory/yippy 9fb1687047317498f904c4d971b367964db24e13
+physicaloptix https://github.com/CoreySpohn/physicaloptix d110c0eb4913b5354513d776e1739f06f6a48198
+chargedup https://github.com/CoreySpohn/chargedup 58077c3a4b6b9d1740f653a71aa13197fc9411d9
+coronachrome https://github.com/CoreySpohn/coronachrome e4b8e73e2b69c09e9f76f03c94ede77c2e7b9d8e
+tiptilt https://github.com/CoreySpohn/tiptilt bfdb00c9d3e43135fd3c8eac8865c5d08e82e3c8
+coronagraphoto https://github.com/CoreySpohn/coronagraphoto e7ac74ead60d351baa04f521e437a31c9d0cd6cc
+jaxedith https://github.com/CoreySpohn/jaxEDITH 655baf4f99023e6d3ebc7fa4449ba3b7cd76a6c8
+instrumentarium https://github.com/CoreySpohn/instrumentarium 14b5d5c064fb9d786c6f06e840087691f5a2ccba
+photomancy https://github.com/CoreySpohn/photomancy eda86b942caa02c87c40700e2ea28e5dfbec2595
