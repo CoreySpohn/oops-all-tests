@@ -71,6 +71,17 @@ def head(address, branch):
     return output("git", "ls-remote", address, f"refs/heads/{branch}")[:40]
 
 
+def load(*command):
+    """Run what needs the network, up to four times: a busy server is no fault of ours."""
+    for wait_s in (20, 60, 180):
+        try:
+            return output(*command)
+        except subprocess.CalledProcessError:
+            print("again in", wait_s, "s:", *command[:4], flush=True)
+            time.sleep(wait_s)
+    return output(*command)
+
+
 def fetch():
     """Check the libraries out at the commits of the set."""
     LIBS.mkdir(exist_ok=True)
@@ -78,9 +89,9 @@ def fetch():
     for name, address, commit in libraries():
         tree = LIBS / name
         if not tree.exists():
-            output("git", "clone", "-q", "--filter=blob:none", "--no-checkout", address, tree)
-        output("git", "-C", tree, "fetch", "-q", "origin", commit)
-        output("git", "-C", tree, "checkout", "-q", "--detach", commit)
+            load("git", "clone", "-q", "--filter=blob:none", "--no-checkout", address, tree)
+        load("git", "-C", tree, "fetch", "-q", "origin", commit)
+        load("git", "-C", tree, "checkout", "-q", "--detach", commit)
 
 
 def install():
@@ -89,9 +100,9 @@ def install():
     fetch()
     uv = ["uv", "pip", "install", "-q", "--python", PYTHON, "--no-deps"]
     output("uv", "venv", "-q", "--clear", "--python", "3.12", HERE / ".venv")
-    output(*uv, "-r", HERE / LOCK)
-    output(*uv, "--build-constraints", HERE / LOCK, *(LIBS / n for n, _, _ in libraries()))
-    output(PYTHON, "-c", DOWNLOADS)
+    load(*uv, "-r", HERE / LOCK)
+    load(*uv, "--build-constraints", HERE / LOCK, *(LIBS / n for n, _, _ in libraries()))
+    load(PYTHON, "-c", DOWNLOADS)
 
 
 def there():
