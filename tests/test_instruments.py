@@ -258,6 +258,7 @@ def nircam():
         pupil_diameter_m=6.5,
         focal_mask=BandLimitedRoundMask(sigma_per_arcsec=11.7),
         lyot_amplitude=jnp.asarray((r <= 0.42).astype(float)),
+        v3_idl_y_angle_deg=0.0,
     )
     detector = nircam_detector(CALIBRATION, SUB320A335R, **WINDOW)
     # The optic takes the steps of a pixel on the sky from the detector.

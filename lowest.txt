@@ -34,7 +34,7 @@ donfig==0.8.1.post1
 equinox==0.13.5
 execnet==2.1.2
 exojax==2.5.0
-eyepiece==1.0.0
+eyepiece==2.0.0
 filelock==4.7.0 ; python_full_version < '3.13'
 fonttools==4.69.1
 frozendict==2.5.1 ; python_full_version < '3.13'
