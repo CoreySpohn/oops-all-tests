@@ -10,13 +10,13 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 import small_world as world
-from coronagraphoto.leftover import Leftover
+from coronagraphoto.leftover import EvenLight, Leftover
 from coronagraphoto.visit import Shared, settled
 from priorities import Gaussian
 
 SKY = {"a": world.scene()}
 DRAWS = 60
-IMAGE = Leftover(("one", "two"), floor=1e-7)
+IMAGE = Leftover(("one", "two"), EvenLight(1e-7))
 KICK = Gaussian(("defocus",), [0.4], [[0.2]])
 TWO = (
     world.visit("one", 0.0, 0.0),
