@@ -12,7 +12,7 @@ import equinox as eqx
 import jax
 import jax.numpy as jnp
 import numpy as np
-from chargedup import IntegratingDetector as Hardware
+from chargedup import DetectorHardware as Hardware
 from chargedup import InterpixelCapacitance, RampReadout
 from chargedup.counting import CountingDetector
 from chargedup.integration import IntegratingDetector

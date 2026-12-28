@@ -7,7 +7,7 @@ from dataclasses import replace
 import jax.numpy as jnp
 import numpy as np
 import small_world as world
-from chargedup import IntegratingDetector as Hardware
+from chargedup import DetectorHardware as Hardware
 from chargedup.integration import IntegratingDetector
 from coronachrome import (
     LensletSpectrograph,

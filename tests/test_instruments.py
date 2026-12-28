@@ -14,7 +14,7 @@ import numpy as np
 import pytest
 import small_world as world
 from astropy.io import fits
-from chargedup import IntegratingDetector as Hardware
+from chargedup import DetectorHardware as Hardware
 from chargedup.integration import IntegratingDetector
 from coronagraphoto.exposure import prepare
 from coronagraphoto.observation import collect, expected

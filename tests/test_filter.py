@@ -13,7 +13,7 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 import small_world as world
-from chargedup import IntegratingDetector as Hardware
+from chargedup import DetectorHardware as Hardware
 from chargedup.integration import IntegratingDetector
 from coronagraphoto.aperture_counts import collect_background, reduce_to_apertures
 from coronagraphoto.exposure import prepare

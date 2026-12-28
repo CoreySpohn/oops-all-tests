@@ -5,7 +5,7 @@ import math
 import jax.numpy as jnp
 import pytest
 import small_world as world
-from chargedup import IntegratingDetector as Hardware
+from chargedup import DetectorHardware as Hardware
 from chargedup.integration import IntegratingDetector
 from coronachrome import LensletSpectrograph, RoundSpots, SpotPlaces, lenslet_response
 from optixstuff import FramePlan
