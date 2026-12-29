@@ -58,5 +58,5 @@ def test_a_map_reads_the_planet_in_frames_of_the_camera():
     found, error = float(b[0] / A[0, 0]), float(A[0, 0]) ** -0.5
     # tol: algorithm, a map read between the points of its table is good to 1%
     assert abs(found - 1) < 4 * error + 0.01 and error < 0.2, (found, error)
-    ratio = log_ratio_of_visits([maps], [place], [found])
+    ratio = log_ratio_of_visits([maps], {maps.parents: place}, {maps.parents: found})
     np.testing.assert_allclose(ratio, 0.5 * found**2 / error**2, rtol=1e-3)
