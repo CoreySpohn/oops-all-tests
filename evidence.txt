@@ -27,7 +27,7 @@ tests/test_outside.py::test_the_rate_of_a_star_through_nircam
 
 # light reflected by an Earth, a Lambert sphere by hand
 tests/test_outside.py::test_a_planet_is_as_bright_as_its_phase
-skyscapes/tests/test_physical_model_cached.py::test_project_reflected_lambert_sphere_anchor
+skyscapes/tests/test_physical_model_cached.py::test_a_bright_ball_has_the_contrast_of_lambert
 
 # the orbit of alpha Centauri from published places and velocities, Akeson et al. 2021
 photomancy/tests/test_a_published_orbit.py::test_alpha_centauri_has_its_published_orbit_masses_and_distance
